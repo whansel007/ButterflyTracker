@@ -38,10 +38,14 @@ const reveal = ref(false)
   {{ arr }}
   <button @click="counter++; reveal = !reveal"> {{ counter }}</button>
   <br>
-
+  <button class="">Hello</button>
+  <br>
   <img v-if="reveal" src="https://c.tenor.com/QNPLViwKh-IAAAAC/rick-astley-never-gonna-give-you-up.gif" alt="">
 </template>
 
 <style scoped>
+img{
+  width: 150px;
+}
 
 </style>

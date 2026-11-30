@@ -44,6 +44,7 @@ function buildReport(){
   report.value += detailsStore.date.split("-").reverse().join("-") + " | "
   report.value += to12Clock(toMinutes(detailsStore.time)) + " - "
   report.value += to12Clock(toMinutes(detailsStore.time) + 20) + "\n"
+  report.value += "Weather : " + detailsStore.weather + "\n"
   report.value += "Confidence : " + detailsStore.confidence + "\n\n"
 
   for(const b of butterfliesStore.butterflies){
