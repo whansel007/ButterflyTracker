@@ -20,6 +20,17 @@ export const useButterfliesStore = defineStore ('butterfliesStore' , () => {
     }
   }
 
+  function sortButterflies(){
+    console.log("Sorting!")
+    butterflies.value = butterflies.value.sort( (a, b) => {
+      if(a.name > b.name){
+        return 1
+      } else if(a.name < b.name){
+        return -1
+      }
+      return 0} );
+  }
+
   function addButterfly(name, latinName = "not specified"){
     const id = getDatabaseButterflyCount()
 
@@ -68,6 +79,8 @@ export const useButterfliesStore = defineStore ('butterfliesStore' , () => {
     addButterfly("Common Tit", "Hypolycaena erylus")
     addButterfly("Common Bluebottle", "Graphium sarpedon")
     addButterfly("Chocolate Demon", "Ancistroides nigrita")
+
+    sortButterflies();
   }
 
 
@@ -110,5 +123,5 @@ export const useButterfliesStore = defineStore ('butterfliesStore' , () => {
     saveButterflies()
   }
 
-  return {butterflies, addButterfly, getButterfly, getTotalButterflyCount, increaseCount, decreaseCount, clearCount, resetAllCount, resetDatabase, deleteButterfly}
+  return {butterflies, loadButterflies, addButterfly, getButterfly, getTotalButterflyCount, increaseCount, decreaseCount, clearCount, resetAllCount, resetDatabase, deleteButterfly}
 })

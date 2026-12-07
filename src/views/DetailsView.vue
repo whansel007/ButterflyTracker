@@ -9,6 +9,19 @@
   const loadingText = ref("")
   const OPENWEATHER_KEY = import.meta.env.VITE_OPENWEATHER_KEY
 
+  function setToCurrentTime(){
+    const now = new Date()
+    const hours = now.getHours();      // 0-23
+    const minutes = now.getMinutes();  // 0-59
+    detailsStore.time = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`
+
+    const year = now.getFullYear();
+    const month = now.getMonth() + 1;
+    const date = now.getDate();
+    console.log(`${year.toString().padStart(4,'0')}-${month.toString().padStart(2, '0')}-${date.toString().padStart(2,'0')}`)
+    detailsStore.date = `${year.toString().padStart(4,'0')}-${month.toString().padStart(2, '0')}-${date.toString().padStart(2,'0')}`
+  }
+
   function getLocation(){
     if(!navigator.geolocation){
       location.value = "Location not supported in this browser"
@@ -124,16 +137,28 @@
       </div>
     </div>
     <hr>
+    
+    <div class="flex">
+      <div>
+        <button @click="setToCurrentTime" class="btn btn-primary">Set date & time to current</button>
+      </div>
+      
+      <div>
+        <button @click="getCurrentWeather" class="btn btn-secondary">Get Weather With OpenWeather</button>
+      </div>
 
-    <button @click="getCurrentWeather">Get Weather With OpenWeather</button>
-    <div v-if="showWeather">
-      Longitude : {{ location.lon }} <br>
-      Latitude : {{ location.lat }} <br>
-      Weather : {{ weather.weather[0].main }} <br>
+      <div v-if="showWeather">
+        Longitude : {{ location.lon }} <br>
+        Latitude : {{ location.lat }} <br>
+        Weather : {{ weather.weather[0].main }} <br>
+      </div>
+      <div v-else>
+        {{ loadingText }}
+      </div>
     </div>
-    <div v-else>
-      {{ loadingText }}
-    </div>
+
+
+
   </div>
 </template>
 

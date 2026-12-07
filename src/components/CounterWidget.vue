@@ -21,7 +21,7 @@
   <div>
     <ul>
       <li>
-        <button
+        <button id="plus"
         @click="butterfliesStore.increaseCount(id)"
         class="btn btn-success"> + </button>
       </li>
@@ -29,7 +29,7 @@
         {{ count }}
       </li>
       <li>
-        <button
+        <button id="minus"
         @click="butterfliesStore.decreaseCount(id)"
         :class="['btn',
         count > 0? 'btn-danger' : 'disabled']">-</button>
