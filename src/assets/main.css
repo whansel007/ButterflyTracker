@@ -99,6 +99,7 @@ input, select, textarea {
   border: 2px solid var(--color-border);
   border-radius: var(--radius-md);
   background-color: var(--color-surface-elevated);
+  color: var(--color-text-primary);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -114,6 +115,7 @@ input:focus, select:focus, textarea:focus {
 
 input::placeholder, textarea::placeholder {
   color: var(--color-text-muted);
+  opacity: 1;
 }
 
 label {
@@ -228,7 +230,7 @@ button[disabled] {
 /* ===== Card Base ===== */
 .card {
   background-color: var(--color-surface-elevated);
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
@@ -328,6 +330,17 @@ button[disabled] {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-neutral-400);
+}
+
+/* ===== Flash Animation (for count feedback) ===== */
+@keyframes flash {
+  0% { background-color: var(--color-success-bg); border-color: var(--color-success); }
+  50% { background-color: var(--color-success-bg); border-color: var(--color-success); }
+  100% { background-color: var(--color-surface-elevated); border-color: var(--color-border); }
+}
+
+.flash {
+  animation: flash var(--flash-duration) ease-out;
 }
 
 /* ===== Selection ===== */

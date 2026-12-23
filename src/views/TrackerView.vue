@@ -1,26 +1,26 @@
 <script setup>
-import ButterflyCard from '@/components/ButterflyCard.vue';
-import { useButterfliesStore } from '@/stores/butterflies';
-import { ref, computed } from 'vue';
+import ButterflyCard from '@/components/ButterflyCard.vue'
+import { useButterfliesStore } from '@/stores/butterflies'
+import { ref, computed } from 'vue'
 
-const butterfliesStore = useButterfliesStore();
+const butterfliesStore = useButterfliesStore()
 
-const filter = ref('');
+const filter = ref('')
 
 function resetFilter() {
-  filter.value = '';
+  filter.value = ''
 }
 
 const filteredButterflies = computed(() => {
   return butterfliesStore.butterflies.filter((b) =>
     b.name.toLowerCase().includes(filter.value.toLowerCase())
-  );
-});
+  )
+})
 </script>
 
 <template>
   <div class="tracker-view">
-    <!-- Filter Bar -->
+    <!-- Slim Filter Bar -->
     <header class="filter-bar" aria-label="Butterfly filter">
       <div class="filter-grid">
         <label for="filter-input" class="filter-label">Filter</label>
@@ -73,16 +73,17 @@ const filteredButterflies = computed(() => {
 <style scoped>
 .tracker-view {
   padding: var(--space-4);
-  padding-bottom: calc(var(--touch-target-min) * 3 + var(--safe-bottom));
+  padding-bottom: calc(var(--touch-target-comfortable) * 3 + var(--safe-bottom));
 }
 
+/* Slim Filter Bar - no longer a green header */
 .filter-bar {
-  background-color: var(--color-primary);
-  color: var(--color-primary-contrast);
-  padding: var(--space-4);
-  margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-4);
-  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-  box-shadow: var(--shadow-md);
+  padding: var(--space-3) var(--space-4);
+  margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-3);
+  background-color: var(--color-surface);
+  border-bottom: 2px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: var(--shadow-sm);
 }
 
 .filter-grid {
@@ -97,46 +98,57 @@ const filteredButterflies = computed(() => {
   font-weight: var(--font-weight-medium);
   font-size: var(--text-base);
   white-space: nowrap;
+  color: var(--color-text-primary);
 }
 
 .filter-input {
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  color: var(--color-primary-contrast);
-  min-height: var(--touch-target-min);
+  background-color: var(--color-surface-elevated);
+  border: 2px solid var(--color-border);
+  color: var(--color-text-primary);
+  min-height: var(--touch-target-comfortable);
   padding: var(--space-2) var(--space-3);
   font-size: var(--text-base);
+  border-radius: var(--radius-md);
 }
 
+/* Search placeholder - clearly visible with good contrast */
 .filter-input::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--color-text-muted);
+  opacity: 1;
 }
 
 .filter-input:hover {
-  border-color: rgba(255, 255, 255, 0.5);
-  background-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--color-border-strong);
 }
 
 .filter-input:focus {
-  border-color: var(--color-primary-contrast);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
-  background-color: rgba(255, 255, 255, 0.25);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+  background-color: var(--color-surface-elevated);
 }
 
 .filter-clear {
   min-width: var(--touch-target-min);
   padding: var(--space-2);
+  color: var(--color-text-secondary);
 }
 
+.filter-clear:hover:not(:disabled) {
+  color: var(--color-primary);
+  background-color: var(--color-primary-50);
+}
+
+/* Disabled clear button - clearly visible but clearly disabled */
 .filter-clear:disabled {
-  opacity: 0.4;
+  opacity: 0.5;
   cursor: not-allowed;
+  color: var(--color-text-muted);
 }
 
 .filter-hint {
   margin-top: var(--space-2);
   font-size: var(--text-sm);
-  opacity: 0.8;
+  color: var(--color-text-muted);
   text-align: center;
 }
 

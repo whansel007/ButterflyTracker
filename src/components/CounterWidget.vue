@@ -19,7 +19,24 @@ const showPop = ref(false);
 function handleIncrement() {
   showPop.value = true;
   butterfliesStore.increaseCount(props.id);
+  
+  // Trigger vibration if supported
+  if (navigator.vibrate) {
+    navigator.vibrate(50);
+  }
+  
   setTimeout(() => { showPop.value = false }, 150);
+}
+
+function handleDecrement() {
+  if (count.value > 0) {
+    butterfliesStore.decreaseCount(props.id);
+    
+    // Light vibration for decrement
+    if (navigator.vibrate) {
+      navigator.vibrate(30);
+    }
+  }
 }
 </script>
 
@@ -29,7 +46,7 @@ function handleIncrement() {
       <li>
         <button
           id="decrement"
-          @click="butterfliesStore.decreaseCount(id)"
+          @click="handleDecrement"
           :disabled="count <= 0"
           class="counter-btn counter-btn--decrement"
           aria-label="Decrease count"
@@ -108,8 +125,16 @@ function handleIncrement() {
 }
 
 .counter-btn:disabled {
-  opacity: 0.4;
+  opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* Disabled decrement button - clearly visible but clearly disabled */
+.counter-btn--decrement:disabled {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  opacity: 1;
 }
 
 .counter-btn--increment {
@@ -142,6 +167,12 @@ function handleIncrement() {
 
 .counter-btn--decrement:active:not(:disabled) {
   transform: scale(0.95);
+}
+
+/* Focus states for accessibility */
+.counter-btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* Reduce motion */

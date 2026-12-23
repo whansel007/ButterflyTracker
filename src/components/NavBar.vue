@@ -6,13 +6,32 @@ import { useRoute } from 'vue-router';
 const butterfliesStore = useButterfliesStore();
 const route = useRoute();
 const isMobile = ref(false);
+const isDark = ref(false);
 
 function checkMobile() {
   isMobile.value = window.innerWidth < 768;
 }
 
+function initTheme() {
+  const saved = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  isDark.value = saved ? saved === 'dark' : prefersDark;
+  applyTheme();
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light');
+  localStorage.setItem('theme', isDark.value ? 'dark' : 'light');
+}
+
+function toggleTheme() {
+  isDark.value = !isDark.value;
+  applyTheme();
+}
+
 onMounted(() => {
   checkMobile();
+  initTheme();
   window.addEventListener('resize', checkMobile);
 });
 
@@ -76,7 +95,7 @@ const navItems = [
       </button>
 
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
+        <ul class="navbar-nav me-auto">
           <li v-for="item in navItems" :key="item.path" class="nav-item">
             <RouterLink
               :to="item.path"
@@ -95,6 +114,20 @@ const navItems = [
             </RouterLink>
           </li>
         </ul>
+
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <button
+              @click="toggleTheme"
+              class="nav-link theme-toggle"
+              :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+              :aria-pressed="isDark"
+            >
+              <span aria-hidden="true">{{ isDark ? '☀️' : '🌙' }}</span>
+              <span class="d-none d-sm-inline">{{ isDark ? 'Light' : 'Dark' }}</span>
+            </button>
+          </li>
+        </ul>
       </div>
     </div>
   </nav>
@@ -109,7 +142,7 @@ const navItems = [
   right: 0;
   z-index: var(--z-sticky);
   background-color: var(--color-surface-elevated);
-  border-top: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-border);
   box-shadow: var(--shadow-lg);
   padding-bottom: var(--safe-bottom);
   padding-top: var(--space-2);
@@ -134,7 +167,7 @@ const navItems = [
   align-items: center;
   gap: var(--space-1);
   padding: var(--space-2) var(--space-3);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   text-decoration: none;
   font-size: var(--text-xs);
   font-weight: var(--font-weight-medium);
@@ -145,6 +178,7 @@ const navItems = [
   position: relative;
 }
 
+/* Inactive tab labels - clearly visible with good contrast */
 .tab-link:hover,
 .tab-link:focus {
   color: var(--color-primary);
@@ -154,6 +188,7 @@ const navItems = [
 
 .tab-link.active {
   color: var(--color-primary);
+  background-color: var(--color-primary-50);
 }
 
 .tab-link.active .tab-icon {
@@ -192,7 +227,7 @@ const navItems = [
   top: 0;
   z-index: var(--z-sticky);
   background-color: var(--color-surface-elevated) !important;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 2px solid var(--color-border);
   box-shadow: var(--shadow-sm);
   padding: var(--space-3) var(--space-4);
 }
@@ -252,6 +287,21 @@ const navItems = [
   border-radius: var(--radius-sm);
 }
 
+/* Theme toggle button */
+.theme-toggle {
+  min-width: auto;
+  padding: var(--space-2) var(--space-3) !important;
+  background: transparent;
+  border: 2px solid transparent;
+  color: var(--color-text-secondary) !important;
+}
+
+.theme-toggle:hover:not(:disabled),
+.theme-toggle:focus {
+  color: var(--color-primary) !important;
+  background-color: var(--color-primary-50);
+}
+
 /* ===== Responsive ===== */
 @media (min-width: 768px) {
   .mobile-tab-bar {
@@ -269,7 +319,8 @@ const navItems = [
 @media (prefers-reduced-motion: reduce) {
   .tab-link,
   .tab-icon,
-  .nav-link {
+  .nav-link,
+  .theme-toggle {
     transition: none;
   }
 }
