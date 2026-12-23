@@ -38,9 +38,17 @@
   --color-primary-active: var(--color-primary-700);
   --color-primary-contrast: #ffffff;  /* text on primary */
 
+  /* Light theme surfaces */
   --color-surface: #e8e8e3;            /* off-white page background */
   --color-surface-elevated: #ffffff;   /* white cards */
   --color-surface-hover: #f0f0eb;
+
+  /* Header/Footer - dark green */
+  --color-header-bg: var(--color-primary-900);       /* #1B5E20 */
+  --color-header-text: #ffffff;
+  --color-header-text-muted: rgba(255, 255, 255, 0.7);
+  --color-footer-bg: var(--color-primary-900);       /* #1B5E20 */
+  --color-footer-text: #ffffff;
 
   --color-text-primary: #111111;       /* near-black text */
   --color-text-secondary: #333333;
@@ -49,6 +57,12 @@
 
   --color-border: #6f6f6a;             /* 2px card border */
   --color-border-strong: #555550;
+
+  /* Search field */
+  --color-search-bg: #ffffff;
+  --color-search-text: #111111;
+  --color-search-placeholder: #595959;
+  --color-search-border: #6f6f6a;
 
   /* Status / feedback colors */
   --color-success: #2e7d32;
@@ -147,20 +161,37 @@
 
   /* ===== Flash Animation (for count feedback) ===== */
   --flash-duration: 120ms;
+
+  /* ===== Active tab pill (light theme) ===== */
+  --color-tab-active-bg: #ffffff;
+  --color-tab-active-text: var(--color-primary-900);
 }
 
 /* ===== Dark Mode (user-selected, persisted) ===== */
 [data-theme="dark"] {
-  --color-surface: #182618;            /* dark green-black page */
-  --color-surface-elevated: #1e2d23;   /* dark cards */
-  --color-surface-hover: #25382a;
+  /* Dark theme surfaces */
+  --color-header-bg: #1f4d2b;            /* green header/footer */
+  --color-header-text: #f0f0eb;
+  --color-header-text-muted: rgba(240, 240, 235, 0.7);
+  --color-footer-bg: #1f4d2b;            /* green header/footer */
+  --color-footer-text: #f0f0eb;
+
+  --color-surface: #0f1210;              /* near-black page background */
+  --color-surface-elevated: #2a2f2c;     /* grey cards */
+  --color-surface-hover: #333835;
 
   --color-text-primary: #f0f0eb;
   --color-text-secondary: #d6d3d1;
   --color-text-muted: #a8a29e;
+  --color-text-on-primary: #ffffff;
 
-  --color-border: #44403c;
-  --color-border-strong: #57534e;
+  --color-border: #7a827c;               /* 2px card border */
+  --color-border-strong: #8f998c;
+
+  --color-search-bg: #2a2f2c;
+  --color-search-text: #f0f0eb;
+  --color-search-placeholder: #a8a29e;
+  --color-search-border: #7a827c;
 
   --color-success-bg: #1a3a1a;
   --color-success-border: #2d5a2d;
@@ -173,6 +204,10 @@
 
   --color-info-bg: #1a2a3a;
   --color-info-border: #2d4a5a;
+
+  /* Active tab pill (dark theme) */
+  --color-tab-active-bg: #ffffff;
+  --color-tab-active-text: #1f4d2b;
 }
 
 /* ===== Reduced Motion ===== */

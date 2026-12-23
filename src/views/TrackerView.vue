@@ -20,7 +20,7 @@ const filteredButterflies = computed(() => {
 
 <template>
   <div class="tracker-view">
-    <!-- Slim Filter Bar -->
+    <!-- Slim Filter Bar - Dark green header -->
     <header class="filter-bar" aria-label="Butterfly filter">
       <div class="filter-grid">
         <label for="filter-input" class="filter-label">Filter</label>
@@ -76,14 +76,15 @@ const filteredButterflies = computed(() => {
   padding-bottom: calc(var(--touch-target-comfortable) * 3 + var(--safe-bottom));
 }
 
-/* Slim Filter Bar - no longer a green header */
+/* Slim Filter Bar - Dark green header with white text */
 .filter-bar {
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-2) var(--space-3);
   margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-3);
-  background-color: var(--color-surface);
-  border-bottom: 2px solid var(--color-border);
+  background-color: var(--color-header-bg);
+  border-bottom: none;
   border-radius: 0;
   box-shadow: var(--shadow-sm);
+  color: var(--color-header-text);
 }
 
 .filter-grid {
@@ -96,24 +97,24 @@ const filteredButterflies = computed(() => {
 
 .filter-label {
   font-weight: var(--font-weight-medium);
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   white-space: nowrap;
-  color: var(--color-text-primary);
+  color: var(--color-header-text);
 }
 
 .filter-input {
-  background-color: var(--color-surface-elevated);
-  border: 2px solid var(--color-border);
-  color: var(--color-text-primary);
+  background-color: var(--color-search-bg);
+  border: 2px solid var(--color-search-border);
+  color: var(--color-search-text);
   min-height: var(--touch-target-comfortable);
   padding: var(--space-2) var(--space-3);
   font-size: var(--text-base);
   border-radius: var(--radius-md);
 }
 
-/* Search placeholder - clearly visible with good contrast */
+/* Search placeholder - #595959 for good contrast */
 .filter-input::placeholder {
-  color: var(--color-text-muted);
+  color: var(--color-search-placeholder);
   opacity: 1;
 }
 
@@ -124,31 +125,33 @@ const filteredButterflies = computed(() => {
 .filter-input:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
-  background-color: var(--color-surface-elevated);
+  background-color: var(--color-search-bg);
 }
 
 .filter-clear {
   min-width: var(--touch-target-min);
   padding: var(--space-2);
-  color: var(--color-text-secondary);
+  color: var(--color-header-text-muted);
+  background: transparent;
+  border: 2px solid transparent;
 }
 
 .filter-clear:hover:not(:disabled) {
-  color: var(--color-primary);
-  background-color: var(--color-primary-50);
+  color: var(--color-header-text);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* Disabled clear button - clearly visible but clearly disabled */
 .filter-clear:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  color: var(--color-text-muted);
+  color: var(--color-header-text-muted);
 }
 
 .filter-hint {
   margin-top: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  color: var(--color-header-text-muted);
   text-align: center;
 }
 

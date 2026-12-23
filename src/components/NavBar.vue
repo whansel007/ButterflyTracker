@@ -50,7 +50,7 @@ const navItems = [
 </script>
 
 <template>
-  <!-- Mobile Bottom Tab Bar -->
+  <!-- Mobile Bottom Tab Bar - Dark green footer -->
   <nav v-if="isMobile" class="mobile-tab-bar" role="navigation" aria-label="Main navigation">
     <ul class="tab-list">
       <li v-for="item in navItems" :key="item.path" class="tab-item">
@@ -141,9 +141,9 @@ const navItems = [
   left: 0;
   right: 0;
   z-index: var(--z-sticky);
-  background-color: var(--color-surface-elevated);
-  border-top: 2px solid var(--color-border);
-  box-shadow: var(--shadow-lg);
+  background-color: var(--color-footer-bg);
+  border-top: none;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
   padding-bottom: var(--safe-bottom);
   padding-top: var(--space-2);
 }
@@ -167,7 +167,7 @@ const navItems = [
   align-items: center;
   gap: var(--space-1);
   padding: var(--space-2) var(--space-3);
-  color: var(--color-text-secondary);
+  color: var(--color-footer-text);
   text-decoration: none;
   font-size: var(--text-xs);
   font-weight: var(--font-weight-medium);
@@ -178,17 +178,18 @@ const navItems = [
   position: relative;
 }
 
-/* Inactive tab labels - clearly visible with good contrast */
+/* Inactive tab labels - clearly visible */
 .tab-link:hover,
 .tab-link:focus {
-  color: var(--color-primary);
-  background-color: var(--color-primary-50);
+  color: var(--color-footer-text);
+  background-color: rgba(255, 255, 255, 0.1);
   text-decoration: none;
 }
 
+/* Active tab: white pill with dark green text */
 .tab-link.active {
-  color: var(--color-primary);
-  background-color: var(--color-primary-50);
+  color: var(--color-tab-active-text);
+  background-color: var(--color-tab-active-bg);
 }
 
 .tab-link.active .tab-icon {
@@ -215,8 +216,8 @@ const navItems = [
   font-size: 10px;
   font-weight: var(--font-weight-bold);
   line-height: 16px;
-  color: #fff;
-  background-color: var(--color-primary);
+  color: var(--color-footer-bg);
+  background-color: #ffffff;
   border-radius: var(--radius-full);
   transform: translate(50%, -50%);
 }
@@ -226,23 +227,23 @@ const navItems = [
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  background-color: var(--color-surface-elevated) !important;
-  border-bottom: 2px solid var(--color-border);
+  background-color: var(--color-header-bg) !important;
+  border-bottom: none;
   box-shadow: var(--shadow-sm);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-2) var(--space-4);
 }
 
 .desktop-navbar .navbar-brand {
   font-weight: var(--font-weight-semibold);
   font-size: var(--text-lg);
-  color: var(--color-primary) !important;
+  color: var(--color-header-text) !important;
   display: flex;
   align-items: center;
   gap: var(--space-2);
 }
 
 .desktop-navbar .navbar-brand:hover {
-  color: var(--color-primary-hover) !important;
+  color: var(--color-header-text-muted) !important;
 }
 
 .desktop-navbar .nav-link {
@@ -251,20 +252,20 @@ const navItems = [
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3) !important;
   font-weight: var(--font-weight-medium);
-  color: var(--color-text-secondary) !important;
+  color: var(--color-header-text-muted) !important;
   border-radius: var(--radius-md);
   transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .desktop-navbar .nav-link:hover,
 .desktop-navbar .nav-link:focus {
-  color: var(--color-primary) !important;
-  background-color: var(--color-primary-50);
+  color: var(--color-header-text) !important;
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .desktop-navbar .nav-link.active {
-  color: var(--color-primary) !important;
-  background-color: var(--color-primary-50);
+  color: var(--color-tab-active-text) !important;
+  background-color: var(--color-tab-active-bg);
 }
 
 .desktop-navbar .badge {
@@ -282,7 +283,7 @@ const navItems = [
 }
 
 .desktop-navbar .navbar-toggler:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid #ffffff;
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
@@ -293,13 +294,13 @@ const navItems = [
   padding: var(--space-2) var(--space-3) !important;
   background: transparent;
   border: 2px solid transparent;
-  color: var(--color-text-secondary) !important;
+  color: var(--color-header-text-muted) !important;
 }
 
 .theme-toggle:hover:not(:disabled),
 .theme-toggle:focus {
-  color: var(--color-primary) !important;
-  background-color: var(--color-primary-50);
+  color: var(--color-header-text) !important;
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* ===== Responsive ===== */
