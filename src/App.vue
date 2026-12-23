@@ -1,20 +1,26 @@
 <script setup>
-
 import NavBar from './components/NavBar.vue';
-
 </script>
 
 <template>
-  <div class="stickynav w-100">
+  <div class="app">
     <NavBar/>
+    <main class="router-view-wrapper" role="main">
+      <RouterView/>
+    </main>
   </div>
-  <RouterView/>
 </template>
 
 <style scoped>
-.stickynav{
-  position: sticky;
-  top: 0;
-  z-index: 2;
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.router-view-wrapper {
+  flex: 1;
+  width: 100%;
 }
 </style>

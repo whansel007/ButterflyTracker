@@ -8,6 +8,10 @@ import router from './router'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 
+// Import custom design system (after Bootstrap so tokens can override)
+import './assets/design-tokens.css'
+import './assets/main.css'
+
 const app = createApp(App)
 
 app.use(createPinia())

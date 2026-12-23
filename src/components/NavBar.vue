@@ -1,33 +1,276 @@
 <script setup>
 import { useButterfliesStore } from '@/stores/butterflies';
+import { computed, ref, onMounted, onUnmounted } from 'vue';
+import { useRoute } from 'vue-router';
 
+const butterfliesStore = useButterfliesStore();
+const route = useRoute();
+const isMobile = ref(false);
 
-const butterfliesStore = useButterfliesStore()
+function checkMobile() {
+  isMobile.value = window.innerWidth < 768;
+}
 
+onMounted(() => {
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('resize', checkMobile);
+});
+
+const totalCount = computed(() => butterfliesStore.getTotalButterflyCount());
+
+const navItems = [
+  { path: '/', label: 'Track', icon: '🦋', ariaLabel: 'Butterfly tracker' },
+  { path: '/List', label: 'List', icon: '📋', ariaLabel: 'Butterfly list' },
+  { path: '/details', label: 'Details', icon: '📝', ariaLabel: 'Survey details' },
+  { path: '/result', label: 'Results', icon: '📊', ariaLabel: 'Survey results', badge: totalCount }
+];
 </script>
 
 <template>
-
-<nav class="navbar navbar-expand bg-success">
-  <div class="container-fluid">
-    <RouterLink class="navbar-brand" to="/">🦋 Tracker</RouterLink>
-
-    <ul class="navbar-nav">
-      <li class="nav-item">
-        <RouterLink class="nav-link" to="/List">List</RouterLink>
-      </li>
-      <li class="nav-item">
-        <RouterLink class="nav-link" to="/details">Survey Details</RouterLink>
-      </li>
-      <li class="nav-item">
-        <RouterLink class="nav-link" to="/result">Result ({{ butterfliesStore.getTotalButterflyCount() }})</RouterLink>
+  <!-- Mobile Bottom Tab Bar -->
+  <nav v-if="isMobile" class="mobile-tab-bar" role="navigation" aria-label="Main navigation">
+    <ul class="tab-list">
+      <li v-for="item in navItems" :key="item.path" class="tab-item">
+        <RouterLink
+          :to="item.path"
+          class="tab-link"
+          :class="{ active: route.path === item.path }"
+          :aria-label="item.ariaLabel"
+          :aria-current="route.path === item.path ? 'page' : undefined"
+        >
+          <span class="tab-icon" aria-hidden="true">{{ item.icon }}</span>
+          <span class="tab-label">{{ item.label }}</span>
+          <span
+            v-if="item.badge !== undefined && item.badge > 0"
+            class="tab-badge"
+            :aria-label="item.badge + ' butterflies counted'"
+          >
+            {{ item.badge }}
+          </span>
+        </RouterLink>
       </li>
     </ul>
-  </div>
-</nav>
+  </nav>
 
+  <!-- Desktop Top Navbar -->
+  <nav v-else class="desktop-navbar navbar navbar-expand-lg" role="navigation" aria-label="Main navigation">
+    <div class="container-fluid">
+      <RouterLink class="navbar-brand" to="/" aria-label="Butterfly Tracker home">
+        <span aria-hidden="true">🦋</span> Tracker
+      </RouterLink>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li v-for="item in navItems" :key="item.path" class="nav-item">
+            <RouterLink
+              :to="item.path"
+              class="nav-link"
+              :class="{ active: route.path === item.path }"
+              :aria-current="route.path === item.path ? 'page' : undefined"
+            >
+              <span aria-hidden="true">{{ item.icon }}</span> {{ item.label }}
+              <span
+                v-if="item.badge !== undefined && item.badge > 0"
+                class="badge bg-primary ms-1"
+                :aria-label="item.badge + ' butterflies counted'"
+              >
+                {{ item.badge }}
+              </span>
+            </RouterLink>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </template>
 
 <style scoped>
+/* ===== Mobile Bottom Tab Bar ===== */
+.mobile-tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky);
+  background-color: var(--color-surface-elevated);
+  border-top: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  padding-bottom: var(--safe-bottom);
+  padding-top: var(--space-2);
+}
 
+.tab-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tab-item {
+  display: flex;
+  justify-content: center;
+}
+
+.tab-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  border-radius: var(--radius-md);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+  position: relative;
+}
+
+.tab-link:hover,
+.tab-link:focus {
+  color: var(--color-primary);
+  background-color: var(--color-primary-50);
+  text-decoration: none;
+}
+
+.tab-link.active {
+  color: var(--color-primary);
+}
+
+.tab-link.active .tab-icon {
+  transform: scale(1.1);
+}
+
+.tab-icon {
+  font-size: var(--text-lg);
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.tab-label {
+  white-space: nowrap;
+}
+
+.tab-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  line-height: 16px;
+  color: #fff;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  transform: translate(50%, -50%);
+}
+
+/* ===== Desktop Navbar ===== */
+.desktop-navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background-color: var(--color-surface-elevated) !important;
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-3) var(--space-4);
+}
+
+.desktop-navbar .navbar-brand {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-lg);
+  color: var(--color-primary) !important;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.desktop-navbar .navbar-brand:hover {
+  color: var(--color-primary-hover) !important;
+}
+
+.desktop-navbar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) !important;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary) !important;
+  border-radius: var(--radius-md);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.desktop-navbar .nav-link:hover,
+.desktop-navbar .nav-link:focus {
+  color: var(--color-primary) !important;
+  background-color: var(--color-primary-50);
+}
+
+.desktop-navbar .nav-link.active {
+  color: var(--color-primary) !important;
+  background-color: var(--color-primary-50);
+}
+
+.desktop-navbar .badge {
+  font-size: var(--text-xs);
+  padding: 2px 6px;
+}
+
+.desktop-navbar .navbar-toggler {
+  border: none;
+  padding: var(--space-1);
+}
+
+.desktop-navbar .navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.desktop-navbar .navbar-toggler:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ===== Responsive ===== */
+@media (min-width: 768px) {
+  .mobile-tab-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .desktop-navbar {
+    display: none;
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .tab-link,
+  .tab-icon,
+  .nav-link {
+    transition: none;
+  }
+}
 </style>

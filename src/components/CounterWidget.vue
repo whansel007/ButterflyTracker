@@ -1,59 +1,155 @@
 <script setup>
+import { defineProps, ref } from 'vue';
+import { computed } from 'vue';
 
-  import { defineProps } from 'vue';
-  import { computed } from 'vue';
+import { useButterfliesStore } from '@/stores/butterflies';
 
-  import { useButterfliesStore } from '@/stores/butterflies';
+const butterfliesStore = useButterfliesStore();
 
-  const butterfliesStore = useButterfliesStore()
+const props = defineProps({
+  id: Number,
+});
 
-  const props = defineProps({
-    id : Number
-  })
+const count = computed(() => {
+  return butterfliesStore.getButterfly(props.id).count;
+});
 
-  const count = computed(() => {
-    return butterfliesStore.getButterfly(props.id).count
-  })
+const showPop = ref(false);
 
+function handleIncrement() {
+  showPop.value = true;
+  butterfliesStore.increaseCount(props.id);
+  setTimeout(() => { showPop.value = false }, 150);
+}
 </script>
 
 <template>
-  <div>
-    <ul>
+  <div class="counter-widget" :class="{ 'counter-widget--pop': showPop }">
+    <ul class="counter-controls" role="group" :aria-label="`Count for ${butterfliesStore.getButterfly(id).name}`">
       <li>
-        <button id="plus"
-        @click="butterfliesStore.increaseCount(id)"
-        class="btn btn-success"> + </button>
+        <button
+          id="decrement"
+          @click="butterfliesStore.decreaseCount(id)"
+          :disabled="count <= 0"
+          class="counter-btn counter-btn--decrement"
+          aria-label="Decrease count"
+        >
+          <span aria-hidden="true">−</span>
+          <span class="sr-only">Decrease</span>
+        </button>
       </li>
-      <li>
+      <li class="counter-display" :aria-live="count > 0 ? 'polite' : 'off'">
         {{ count }}
       </li>
       <li>
-        <button id="minus"
-        @click="butterfliesStore.decreaseCount(id)"
-        :class="['btn',
-        count > 0? 'btn-danger' : 'disabled']">-</button>
+        <button
+          id="increment"
+          @click="handleIncrement"
+          class="counter-btn counter-btn--increment"
+          aria-label="Increase count"
+        >
+          <span aria-hidden="true">+</span>
+          <span class="sr-only">Increase</span>
+        </button>
       </li>
     </ul>
   </div>
 </template>
 
 <style scoped>
-div{
+.counter-widget {
   width: 100%;
-  margin-top: 5px;
-  margin-bottom: 5px;
+  margin: var(--space-2) 0;
 }
 
-ul{
-  list-style: none;
+.counter-widget--pop .counter-display {
+  animation: pop var(--transition-base) ease-out;
+}
 
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); color: var(--color-primary); }
+  100% { transform: scale(1); }
+}
+
+.counter-controls {
+  list-style: none;
   padding: 0;
   margin: 0;
-
   display: flex;
-
-  justify-content: space-around;
+  justify-content: center;
   align-items: center;
+  gap: var(--space-3);
+}
+
+.counter-display {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  min-width: 2.5ch;
+  text-align: center;
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+
+.counter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  padding: 0;
+  font-size: var(--text-xl);
+  line-height: 1;
+  border-radius: var(--radius-full);
+  border: 2px solid;
+  transition: all var(--transition-fast);
+}
+
+.counter-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.counter-btn--increment {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.counter-btn--increment:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  transform: scale(1.05);
+}
+
+.counter-btn--increment:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.counter-btn--decrement {
+  background-color: var(--color-surface-elevated);
+  border-color: var(--color-border);
+  color: var(--color-danger);
+}
+
+.counter-btn--decrement:hover:not(:disabled) {
+  background-color: var(--color-danger-bg);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.counter-btn--decrement:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .counter-btn,
+  .counter-display {
+    transition: none;
+    animation: none;
+  }
 }
 </style>
