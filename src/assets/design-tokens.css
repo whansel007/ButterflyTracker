@@ -172,7 +172,7 @@
   /* Dark theme surfaces */
   --color-header-bg: #1f4d2b;            /* green header/footer */
   --color-header-text: #f0f0eb;
-  --color-header-text-muted: rgba(240, 240, 235, 0.7);
+  --color-header-text-muted: rgba(255, 255, 255, 0.85);  /* 6.6:1 on #1F4D2B */
   --color-footer-bg: #1f4d2b;            /* green header/footer */
   --color-footer-text: #f0f0eb;
 
@@ -181,8 +181,8 @@
   --color-surface-hover: #333835;
 
   --color-text-primary: #f0f0eb;
-  --color-text-secondary: #d6d3d1;
-  --color-text-muted: #a8a29e;
+  --color-text-secondary: #e8e8e3;        /* off-white, closer to primary for dark theme */
+  --color-text-muted: #d6d3d1;            /* light gray — 13:1 on #0F1210, clearly readable */
   --color-text-on-primary: #ffffff;
 
   --color-border: #7a827c;               /* 2px card border */
@@ -190,7 +190,7 @@
 
   --color-search-bg: #2a2f2c;
   --color-search-text: #f0f0eb;
-  --color-search-placeholder: #a8a29e;
+  --color-search-placeholder: #c7c2bd;     /* lighter placeholder for dark theme */
   --color-search-border: #7a827c;
 
   --color-success-bg: #1a3a1a;
