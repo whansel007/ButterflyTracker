@@ -142,6 +142,6 @@ function addButterfly() {
 
 .text-muted.fw-medium {
   font-weight: var(--font-weight-medium);
-  color: var(--color-text-muted);
+  color: var(--color-text-muted) !important;
 }
 </style>

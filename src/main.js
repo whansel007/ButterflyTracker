@@ -12,6 +12,12 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import './assets/design-tokens.css'
 import './assets/main.css'
 
+// Apply saved theme before app mounts so data-theme is set on first paint
+const savedTheme = localStorage.getItem('theme')
+if (savedTheme) {
+  document.documentElement.setAttribute('data-theme', savedTheme)
+}
+
 const app = createApp(App)
 
 app.use(createPinia())
