@@ -14,8 +14,8 @@ function checkMobile() {
 
 function initTheme() {
   const saved = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  isDark.value = saved ? saved === 'dark' : prefersDark;
+  // Light "outdoor" theme is always the default unless user explicitly chose dark
+  isDark.value = saved ? saved === 'dark' : false;
   applyTheme();
 }
 
@@ -142,6 +142,7 @@ const navItems = [
   right: 0;
   z-index: var(--z-sticky);
   background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
   border-top: none;
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
   padding-bottom: var(--safe-bottom);
@@ -228,6 +229,7 @@ const navItems = [
   top: 0;
   z-index: var(--z-sticky);
   background-color: var(--color-header-bg) !important;
+  color: var(--color-header-text);
   border-bottom: none;
   box-shadow: var(--shadow-sm);
   padding: var(--space-2) var(--space-4);

@@ -240,6 +240,49 @@ button[disabled] {
   padding: var(--space-5);
 }
 
+/* ===== Bootstrap Overrides ===== */
+/* Override Bootstrap defaults that conflict with our theme system */
+.table {
+  color: var(--color-text-primary) !important;
+}
+
+.table th,
+.table td {
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+}
+
+.table thead {
+  background-color: var(--color-surface) !important;
+}
+
+.table tbody tr {
+  background-color: var(--color-surface-elevated) !important;
+}
+
+/* Override Bootstrap text-muted to use our token */
+.text-muted {
+  color: var(--color-text-muted) !important;
+}
+
+/* Override Bootstrap link colors */
+a {
+  color: var(--color-primary) !important;
+}
+
+/* Ensure form controls use our colors */
+.form-control,
+.form-select {
+  background-color: var(--color-surface-elevated) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Ensure Bootstrap badges use our colors */
+.badge {
+  color: var(--color-text-on-primary) !important;
+}
+
 /* ===== Utility Classes ===== */
 .sr-only {
   position: absolute;

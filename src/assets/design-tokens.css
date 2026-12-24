@@ -46,13 +46,13 @@
   /* Header/Footer - dark green */
   --color-header-bg: var(--color-primary-900);       /* #1B5E20 */
   --color-header-text: #ffffff;
-  --color-header-text-muted: rgba(255, 255, 255, 0.7);
+  --color-header-text-muted: rgba(255, 255, 255, 0.9);  /* 6.9:1 on #1B5E20 */
   --color-footer-bg: var(--color-primary-900);       /* #1B5E20 */
   --color-footer-text: #ffffff;
 
   --color-text-primary: #111111;       /* near-black text */
   --color-text-secondary: #333333;
-  --color-text-muted: #6f6f6a;         /* muted text / inactive labels */
+  --color-text-muted: #44403c;         /* muted text / inactive labels — 6.3:1 on #E8E8E3 */
   --color-text-on-primary: var(--color-primary-contrast);
 
   --color-border: #6f6f6a;             /* 2px card border */
@@ -196,9 +196,16 @@
   --color-success-bg: #1a3a1a;
   --color-success-border: #2d5a2d;
 
+  /* Primary color needs to be lighter on dark backgrounds for readability */
+  --color-primary: #81c784;            /* light green for dark theme links/buttons */
+  --color-primary-hover: #66bb6a;
+  --color-primary-active: #4caf50;
+  --color-primary-contrast: #111111;   /* dark text on light green */
+
   --color-warning-bg: #3a3000;
   --color-warning-border: #5a4a00;
 
+  --color-danger: #e74c3c;            /* lighter red for dark theme readability */
   --color-danger-bg: #3a1a1a;
   --color-danger-border: #5a2d2d;
 
