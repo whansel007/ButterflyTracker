@@ -171,26 +171,26 @@
 [data-theme="dark"] {
   /* Dark theme surfaces */
   --color-header-bg: #1f4d2b;            /* green header/footer */
-  --color-header-text: #f0f0eb;
-  --color-header-text-muted: rgba(255, 255, 255, 0.85);  /* 6.6:1 on #1F4D2B */
+  --color-header-text: #ffffff;         /* pure white */
+  --color-header-text-muted: #ffffff;   /* white for inactive labels on dark */
   --color-footer-bg: #1f4d2b;            /* green header/footer */
-  --color-footer-text: #f0f0eb;
+  --color-footer-text: #ffffff;        /* pure white */
 
   --color-surface: #0f1210;              /* near-black page background */
   --color-surface-elevated: #2a2f2c;     /* grey cards */
   --color-surface-hover: #333835;
 
-  --color-text-primary: #f0f0eb;
-  --color-text-secondary: #e8e8e3;        /* off-white, closer to primary for dark theme */
-  --color-text-muted: #d6d3d1;            /* light gray — 13:1 on #0F1210, clearly readable */
+  --color-text-primary: #ffffff;        /* pure white on dark backgrounds */
+  --color-text-secondary: #e8e8e3;      /* near-white for secondary text */
+  --color-text-muted: #ffffff;          /* white — maximum readability on dark */
   --color-text-on-primary: #ffffff;
 
   --color-border: #7a827c;               /* 2px card border */
   --color-border-strong: #8f998c;
 
   --color-search-bg: #2a2f2c;
-  --color-search-text: #f0f0eb;
-  --color-search-placeholder: #c7c2bd;     /* lighter placeholder for dark theme */
+  --color-search-text: #ffffff;        /* pure white on dark cards */
+  --color-search-placeholder: #ffffff; /* white placeholder on dark theme */
   --color-search-border: #7a827c;
 
   --color-success-bg: #1a3a1a;
