@@ -157,67 +157,79 @@ button[disabled] {
 
 /* Primary button */
 .btn-primary {
-  background-color: var(--color-primary);
-  color: var(--color-primary-contrast);
-  border-color: var(--color-primary);
+  background-color: var(--color-primary) !important;
+  color: var(--color-primary-contrast) !important;
+  border-color: var(--color-primary) !important;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
 }
 
 .btn-primary:active:not(:disabled) {
-  background-color: var(--color-primary-active);
-  border-color: var(--color-primary-active);
+  background-color: var(--color-primary-active) !important;
+  border-color: var(--color-primary-active) !important;
   transform: scale(0.98);
 }
 
 /* Secondary button */
 .btn-secondary {
-  background-color: var(--color-surface-elevated);
-  color: var(--color-text-primary);
-  border-color: var(--color-border);
+  background-color: var(--color-surface-elevated) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: var(--color-surface-hover);
-  border-color: var(--color-border-strong);
+  background-color: var(--color-surface-hover) !important;
+  border-color: var(--color-border-strong) !important;
 }
 
 /* Danger button */
 .btn-danger {
-  background-color: var(--color-danger);
-  color: #ffffff;
-  border-color: var(--color-danger);
+  background-color: var(--color-danger) !important;
+  color: #ffffff !important;
+  border-color: var(--color-danger) !important;
 }
 
 .btn-danger:hover:not(:disabled) {
-  background-color: #a93226;
-  border-color: #a93226;
+  background-color: #a93226 !important;
+  border-color: #a93226 !important;
 }
 
 /* Outline danger (for destructive confirm) */
 .btn-danger-outline {
-  background-color: transparent;
-  color: var(--color-danger);
-  border-color: var(--color-danger);
+  background-color: transparent !important;
+  color: var(--color-danger) !important;
+  border-color: var(--color-danger) !important;
 }
 
 .btn-danger-outline:hover:not(:disabled) {
-  background-color: var(--color-danger-bg);
+  background-color: var(--color-danger-bg) !important;
+}
+
+/* Warning button */
+.btn-warning {
+  background-color: var(--color-warning) !important;
+  color: #ffffff !important;
+  border-color: var(--color-warning) !important;
+}
+
+.btn-warning:hover:not(:disabled) {
+  background-color: #9a720a !important;
+  border-color: #9a720a !important;
 }
 
 /* Ghost button */
 .btn-ghost {
-  background-color: transparent;
-  color: var(--color-text-secondary);
-  border-color: transparent;
+  background-color: transparent !important;
+  color: var(--color-text-secondary) !important;
+  border-color: transparent !important;
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background-color: var(--color-surface-hover);
-  color: var(--color-text-primary);
+  background-color: var(--color-surface-hover) !important;
+  color: var(--color-text-primary) !important;
 }
 
 /* Small button variant */

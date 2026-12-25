@@ -131,21 +131,21 @@ function handleDecrement() {
 
 /* Disabled decrement button - clearly visible but clearly disabled */
 .counter-btn--decrement:disabled {
-  background-color: var(--color-surface);
-  border-color: var(--color-border);
-  color: var(--color-text-muted);
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-muted) !important;
   opacity: 1;
 }
 
 .counter-btn--increment {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-primary-contrast);
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary-contrast) !important;
 }
 
 .counter-btn--increment:hover:not(:disabled) {
-  background-color: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
   transform: scale(1.05);
 }
 
@@ -154,15 +154,15 @@ function handleDecrement() {
 }
 
 .counter-btn--decrement {
-  background-color: var(--color-surface-elevated);
-  border-color: var(--color-border);
-  color: var(--color-danger);
+  background-color: var(--color-surface-elevated) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-danger) !important;
 }
 
 .counter-btn--decrement:hover:not(:disabled) {
-  background-color: var(--color-danger-bg);
-  border-color: var(--color-danger);
-  color: var(--color-danger);
+  background-color: var(--color-danger-bg) !important;
+  border-color: var(--color-danger) !important;
+  color: var(--color-danger) !important;
 }
 
 .counter-btn--decrement:active:not(:disabled) {
