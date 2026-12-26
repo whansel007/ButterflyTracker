@@ -135,7 +135,7 @@ const navItems = [
   align-items: center;
   gap: var(--space-1);
   padding: var(--space-2) var(--space-3);
-  color: var(--color-footer-text);
+  color: var(--color-footer-text) !important;
   text-decoration: none;
   font-size: var(--text-xs);
   font-weight: var(--font-weight-medium);
@@ -156,7 +156,7 @@ const navItems = [
 
 /* Active tab: white pill with dark green text */
 .tab-link.active {
-  color: var(--color-tab-active-text);
+  color: var(--color-tab-active-text) !important;
   background-color: var(--color-tab-active-bg);
 }
 
