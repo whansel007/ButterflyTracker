@@ -6,32 +6,13 @@ import { useRoute } from 'vue-router';
 const butterfliesStore = useButterfliesStore();
 const route = useRoute();
 const isMobile = ref(false);
-const isDark = ref(false);
 
 function checkMobile() {
   isMobile.value = window.innerWidth < 768;
 }
 
-function initTheme() {
-  const saved = localStorage.getItem('theme');
-  // Light "outdoor" theme is always the default unless user explicitly chose dark
-  isDark.value = saved ? saved === 'dark' : false;
-  applyTheme();
-}
-
-function applyTheme() {
-  document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light');
-  localStorage.setItem('theme', isDark.value ? 'dark' : 'light');
-}
-
-function toggleTheme() {
-  isDark.value = !isDark.value;
-  applyTheme();
-}
-
 onMounted(() => {
   checkMobile();
-  initTheme();
   window.addEventListener('resize', checkMobile);
 });
 
@@ -112,20 +93,6 @@ const navItems = [
                 {{ item.badge }}
               </span>
             </RouterLink>
-          </li>
-        </ul>
-
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <button
-              @click="toggleTheme"
-              class="nav-link theme-toggle"
-              :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-              :aria-pressed="isDark"
-            >
-              <span aria-hidden="true">{{ isDark ? '☀️' : '🌙' }}</span>
-              <span class="d-none d-sm-inline">{{ isDark ? 'Light' : 'Dark' }}</span>
-            </button>
           </li>
         </ul>
       </div>
@@ -290,21 +257,6 @@ const navItems = [
   border-radius: var(--radius-sm);
 }
 
-/* Theme toggle button */
-.theme-toggle {
-  min-width: auto;
-  padding: var(--space-2) var(--space-3) !important;
-  background: transparent;
-  border: 2px solid transparent;
-  color: var(--color-header-text-muted) !important;
-}
-
-.theme-toggle:hover:not(:disabled),
-.theme-toggle:focus {
-  color: var(--color-header-text) !important;
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
 /* ===== Responsive ===== */
 @media (min-width: 768px) {
   .mobile-tab-bar {
@@ -322,8 +274,7 @@ const navItems = [
 @media (prefers-reduced-motion: reduce) {
   .tab-link,
   .tab-icon,
-  .nav-link,
-  .theme-toggle {
+  .nav-link {
     transition: none;
   }
 }

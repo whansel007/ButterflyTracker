@@ -1,5 +1,19 @@
 <script setup>
+import { ref, onMounted } from 'vue'
 import NavBar from './components/NavBar.vue';
+
+const isDark = ref(false)
+
+function initTheme() {
+  const saved = localStorage.getItem('theme');
+  // Light "outdoor" theme is always the default unless user explicitly chose dark
+  isDark.value = saved ? saved === 'dark' : false;
+  document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light');
+}
+
+onMounted(() => {
+  initTheme();
+});
 </script>
 
 <template>

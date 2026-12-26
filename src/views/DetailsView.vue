@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import axios from 'axios';
 import { useDetailsStore } from '@/stores/details';
+import { useButterfliesStore } from '@/stores/butterflies';
 
 const location = ref({ lat: null, lon: null });
 const weather = ref(null);
@@ -47,6 +48,17 @@ function getLocation() {
 }
 
 const detailsStore = useDetailsStore();
+const butterfliesStore = useButterfliesStore();
+
+function resetAllCount() {
+  butterfliesStore.resetAllCount();
+}
+
+function selectTheme(event) {
+  const theme = event.target.value;
+  localStorage.setItem('theme', theme);
+  document.documentElement.setAttribute('data-theme', theme);
+}
 
 async function getCurrentWeather() {
   loadingText.value = 'Loading...';
@@ -277,6 +289,8 @@ async function getWeather() {
               <select
                 id="app-theme"
                 class="form-select"
+                :value="localStorage.getItem('theme') || 'light'"
+                @change="selectTheme"
               >
                 <option value="light">Light (outdoor-readable)</option>
                 <option value="dark">Dark</option>
