@@ -263,6 +263,46 @@ async function getWeather() {
           </div>
         </div>
       </details>
+
+      <!-- Settings Section -->
+      <details class="details-section">
+        <summary class="details-summary">
+          <span class="details-icon" aria-hidden="true">⚙️</span>
+          <span>Settings</span>
+        </summary>
+        <div class="details-content">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="app-theme" class="form-label">Theme</label>
+              <select
+                id="app-theme"
+                class="form-select"
+              >
+                <option value="light">Light (outdoor-readable)</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+            <div class="form-group form-group--full">
+              <label for="app-reset-count" class="form-label">Reset Butterfly Count</label>
+              <button
+                type="button"
+                @click="resetAllCount"
+                class="btn btn-danger w-100"
+              >
+                <span aria-hidden="true">🗑️</span> Reset All
+              </button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group form-group--full">
+              <p class="text-muted small">
+                Theme preference is persisted via localStorage and will
+                restore on your next visit.
+              </p>
+            </div>
+          </div>
+        </div>
+      </details>
     </form>
   </div>
 </template>
